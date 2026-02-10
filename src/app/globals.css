@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FAF7F2;
+  --surface: #FFFFFF;
+  --accent: #C4A265;
+  --accent-hover: #B08D4F;
+  --text-primary: #2D2A26;
+  --text-secondary: #6B6560;
+  --border: #E8E2D9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border);
+  --font-sans: var(--font-inter);
+  --font-arabic: var(--font-amiri);
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* Arabic text styling */
+[dir="rtl"] {
+  font-family: var(--font-arabic);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
