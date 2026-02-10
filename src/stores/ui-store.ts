@@ -1,8 +1,10 @@
 import { create } from "zustand";
 
 interface UIState {
+  activeSurahId: number | null;
   selectedAyah: number | null;
   isPanelOpen: boolean;
+  setSurah: (surahId: number) => void;
   selectAyah: (ayahId: number) => void;
   clearSelection: () => void;
   openPanel: () => void;
@@ -10,9 +12,16 @@ interface UIState {
   togglePanel: () => void;
 }
 
-export const useUIStore = create<UIState>()((set) => ({
+export const useUIStore = create<UIState>()((set, get) => ({
+  activeSurahId: null,
   selectedAyah: null,
   isPanelOpen: false,
+
+  setSurah: (surahId) => {
+    if (get().activeSurahId !== surahId) {
+      set({ activeSurahId: surahId, selectedAyah: null, isPanelOpen: false });
+    }
+  },
 
   selectAyah: (ayahId) => set({ selectedAyah: ayahId, isPanelOpen: true }),
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { StickyNote } from "lucide-react";
 import { useUIStore } from "@/stores/ui-store";
 import AyahBlock from "./ayah-block";
@@ -11,7 +12,11 @@ interface QuranReaderProps {
 }
 
 export default function QuranReader({ surah }: QuranReaderProps) {
-  const { isPanelOpen, togglePanel } = useUIStore();
+  const { isPanelOpen, togglePanel, setSurah } = useUIStore();
+
+  useEffect(() => {
+    setSurah(surah.id);
+  }, [surah.id, setSurah]);
 
   const showBismillah = surah.id !== 1 && surah.id !== 9;
 

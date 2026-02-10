@@ -12,6 +12,9 @@ export default function NoteEditor({ value, onSave, placeholder = "Write your no
   const [text, setText] = useState(value);
   const [saved, setSaved] = useState(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const pendingValueRef = useRef<string | null>(null);
+  const onSaveRef = useRef(onSave);
+  onSaveRef.current = onSave;
 
   useEffect(() => {
     setText(value);
@@ -19,19 +22,27 @@ export default function NoteEditor({ value, onSave, placeholder = "Write your no
 
   const debouncedSave = useCallback(
     (newValue: string) => {
+      pendingValueRef.current = newValue;
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       timeoutRef.current = setTimeout(() => {
-        onSave(newValue);
+        onSaveRef.current(newValue);
+        pendingValueRef.current = null;
         setSaved(true);
         setTimeout(() => setSaved(false), 1500);
       }, 500);
     },
-    [onSave]
+    []
   );
 
+  // Flush any pending save on unmount
   useEffect(() => {
     return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        if (pendingValueRef.current !== null) {
+          onSaveRef.current(pendingValueRef.current);
+        }
+      }
     };
   }, []);
 
