@@ -25,3 +25,13 @@ export interface SurahNotes {
 }
 
 export type NotesMap = Record<number, SurahNotes>;
+
+export interface DBNote {
+  id: string;
+  user_id: string;
+  surah_id: number;
+  ayah_id: number;
+  content: string;
+  created_at: string;
+  updated_at: string;
+}

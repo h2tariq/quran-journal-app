@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
+import AuthButton from "./auth-button";
 
 export default function Header() {
   return (
@@ -9,6 +10,7 @@ export default function Header() {
           <BookOpen className="w-5 h-5 text-accent" />
           <h1 className="text-lg font-semibold text-text-primary">Quran Journal</h1>
         </Link>
+        <AuthButton />
       </div>
     </header>
   );

@@ -3,6 +3,9 @@
 import { useEffect } from "react";
 import { StickyNote } from "lucide-react";
 import { useUIStore } from "@/stores/ui-store";
+import { useNotesStore } from "@/stores/notes-store";
+import { createClient } from "@/lib/supabase/client";
+import { getNotesForSurah } from "@/app/actions/notes";
 import AyahBlock from "./ayah-block";
 import NotesPanel from "./notes-panel";
 import type { SurahFull } from "@/lib/types";
@@ -13,10 +16,23 @@ interface QuranReaderProps {
 
 export default function QuranReader({ surah }: QuranReaderProps) {
   const { isPanelOpen, togglePanel, setSurah } = useUIStore();
+  const hydrateNotes = useNotesStore((s) => s.hydrateNotes);
 
   useEffect(() => {
     setSurah(surah.id);
   }, [surah.id, setSurah]);
+
+  // Fetch notes from DB when authenticated
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (user) {
+        getNotesForSurah(surah.id).then((notes) => {
+          if (notes) hydrateNotes(notes);
+        });
+      }
+    });
+  }, [surah.id, hydrateNotes]);
 
   const showBismillah = surah.id !== 1 && surah.id !== 9;
 
